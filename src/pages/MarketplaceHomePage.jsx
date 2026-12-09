@@ -83,22 +83,9 @@ const contractorFeatures = [
   'Bulk pricing', 'GST billing', 'Project orders', 'Repeat orders', 'Fast site delivery', 'Eligible credit options',
 ];
 
-export default function MarketplaceHomePage({ products, b2b, onCalculate, onAdd, onWishlistToggle, wishlistIds, search }) {
+export default function MarketplaceHomePage({ products, b2b, onCalculate, onAdd, onBuyNow, onWishlistToggle, wishlistIds, search }) {
   const normalizedSearch = search.trim().toLowerCase();
   const trending = products.filter((product) => product.title.toLowerCase().includes(normalizedSearch));
-  const recommendationImages = {
-    Cement: cementImage,
-    'Steel & TMT': steelProductsImage,
-    Paints: paintsImage,
-    Plumbing: plumbingImage,
-    Electricals: electricalImage,
-    'Tools & Safety': toolsImage,
-  };
-  const recommendations = homeProducts.slice(4, 8).map((product) => ({
-    ...product,
-    image: recommendationImages[product.category] || product.image,
-    href: getCategoryHref(product.category),
-  }));
 
   return <main id="top" className="premium-home marketplace-home">
     <section className="market-categories" id="categories">
@@ -109,25 +96,16 @@ export default function MarketplaceHomePage({ products, b2b, onCalculate, onAdd,
         </div>)}
       </div>
     </section>
-    <ProductSection id="deals" title="Trending Deals" kicker="Offers on materials moving fast" subtitle="Best prices on construction essentials." badge="Trending" products={trending} b2b={b2b} onCalculate={onCalculate} onAdd={onAdd} onWishlistToggle={onWishlistToggle} wishlistIds={wishlistIds} viewAllLabel="View All" variant="trending" />
+    <ProductSection id="deals" title="Trending Deals" kicker="Offers on materials moving fast" subtitle="Best prices on construction essentials." badge="Trending" products={trending} b2b={b2b} onCalculate={onCalculate} onAdd={onAdd} onBuyNow={onBuyNow} onWishlistToggle={onWishlistToggle} wishlistIds={wishlistIds} viewAllLabel="View All" variant="trending" maxItems={8} />
 
     <section className="market-brands popular-brands-section" id="popular-brands">
       <div className="market-section-heading popular-brands-heading"><div><span className="section-kicker">Shop from names you trust</span><h2>Popular Brands</h2></div><a href="/category" className="text-button">View All <ArrowRight size={15} /></a></div>
       <div className="market-brand-grid">{brands.map(({ slug, name, logo }) => <a href={`/brand/${slug}`} className="market-brand" key={name}><span className="market-brand-logo"><img src={logo} alt={`${name} logo`} loading="lazy" /></span><strong>{name}</strong><small>Shop brand <ArrowRight size={12} /></small></a>)}</div>
     </section>
 
-    <section className="market-campaigns">
-      <div className="market-section-heading"><div><span className="section-kicker">Offers by project need</span><h2>Promotional Deals</h2></div><a href="/deals" className="text-button">View All <ArrowRight size={15} /></a></div>
-      <div className="market-campaign-grid">{campaigns.map((campaign) => <a href={`/deals?category=${encodeURIComponent(campaign.category)}`} className={`market-campaign ${campaign.tone}`} key={campaign.title}>
-        <img src={campaign.image} alt="" loading="lazy" /><span>{campaign.title}<ArrowRight size={15} /></span>
-      </a>)}</div>
-    </section>
-
     <section className="contractor-marketplace">
       <div className="contractor-marketplace-copy"><span className="section-kicker">For contractors & builders</span><h2>Better buying for every project</h2><div className="contractor-marketplace-features">{contractorFeatures.map((feature) => <span key={feature}><CheckCircle2 size={15} />{feature}</span>)}</div></div>
       <a className="contractor-marketplace-cta" href="/contractor-pricing">Explore Contractor Pricing <ArrowRight size={16} /></a>
     </section>
-
-    <ProductSection title="Recommended For You" kicker="More materials for your next site run" products={recommendations} b2b={false} onCalculate={onCalculate} onAdd={onAdd} onWishlistToggle={onWishlistToggle} wishlistIds={wishlistIds} viewAllLabel="View All" variant="recommended" />
   </main>;
 }

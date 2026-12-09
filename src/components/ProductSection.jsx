@@ -10,17 +10,21 @@ export default function ProductSection({
   b2b,
   onCalculate,
   onAdd,
+  onBuyNow,
   onWishlistToggle,
   wishlistIds = [],
   viewAllLabel = 'See all',
   viewAllHref = '/category',
   variant = 'default',
   id,
+  maxItems,
 }) {
   const isTrending = variant === 'trending';
   const isBestseller = variant === 'bestseller';
   const isRecommended = variant === 'recommended';
   const isPremiumSection = isTrending || isBestseller;
+
+  const displayProducts = maxItems ? products.slice(0, maxItems) : products;
 
   return (
     <section className={`product-section page-width marketplace-products${isTrending ? ' trending-deals-section' : ''}${isBestseller ? ' bestsellers-section' : ''}${isRecommended ? ' recommended-products-section' : ''}`} id={id}>
@@ -39,14 +43,15 @@ export default function ProductSection({
         </a>
       </div>
       <div className={`product-row${isTrending ? ' trending-deals-grid' : ''}${isBestseller ? ' bestsellers-grid' : ''}${isRecommended ? ' recommended-products-grid' : ''}`}>
-        {products.length
-          ? products.map((product) => (
+        {displayProducts.length
+          ? displayProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
               b2b={b2b}
               onCalculate={onCalculate}
               onAdd={onAdd}
+              onBuyNow={onBuyNow}
               variant={variant}
               isWishlisted={wishlistIds.includes(product.id)}
               onWishlistToggle={onWishlistToggle}

@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, BadgeCheck, Calculator, Heart, Minus, PackageSearch, Plus, Truck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck, Calculator, Heart, Minus, PackageSearch, Plus, Star, Truck } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import ProductCard from '../components/ProductCard';
 
 function getAvailableQuantity(product) {
   const rawQuantity = product.availableQuantity ?? (typeof product.stock === 'number' ? product.stock : null);
@@ -10,7 +11,7 @@ function getAvailableQuantity(product) {
   return match ? Math.max(0, Number(match[1])) : null;
 }
 
-export default function ProductPage({ products, id, b2b, onCalculate, onAdd, onBuyNow }) {
+export default function ProductPage({ products, id, b2b, onCalculate, onAdd, onBuyNow, onWishlistToggle, wishlistIds = [] }) {
   const product = products.find((item) => String(item.id) === String(id));
   const minimumQuantity = Math.max(1, Math.ceil(Number(product?.minimumOrderQuantity) || 1));
   const availableQuantity = product ? getAvailableQuantity(product) : null;
@@ -23,6 +24,7 @@ export default function ProductPage({ products, id, b2b, onCalculate, onAdd, onB
   if (!product) {
     return <main className="page-width inner-page product-detail-page"><div className="category-feedback"><PackageSearch size={24} /><h1>Product not found</h1><p>This product is no longer available in the current catalog.</p><a className="primary-button" href="/category">Browse categories</a></div></main>;
   }
+
   const price = Number(product.discountPrice ?? product.price);
   const originalPrice = Number(product.mrp ?? product.price);
   const isUnavailable = product.active === false
@@ -32,8 +34,12 @@ export default function ProductPage({ products, id, b2b, onCalculate, onAdd, onB
   const quantityLimit = availableQuantity == null ? Number.POSITIVE_INFINITY : availableQuantity;
   const validPrice = Number.isFinite(price) && price > 0;
 
+  const relatedProducts = products
+    .filter((item) => String(item.id) !== String(id) && (item.tone === product.tone || item.category === product.category))
+    .slice(0, 8);
+
   return <main className="page-width inner-page product-detail-page">
-    <div className="breadcrumb"><a href="/">Home</a><ArrowLeft size={13} /><a href="/category">Materials</a><ArrowLeft size={13} /><span>{product.brand || product.category || 'Product'}</span></div>
+    <div className="breadcrumb"><a href="/">Home</a><ArrowRight size={13} /><a href="/category">Materials</a><ArrowRight size={13} /><span>{product.brand || product.category || 'Product'}</span></div>
     <div className="detail-layout">
       <div className={`detail-image ${product.tone || ''}`} style={{ backgroundImage: product.image ? `url(${product.image})` : undefined }}>
         {product.image && <img src={product.image} alt={product.title} />}
@@ -58,7 +64,7 @@ export default function ProductPage({ products, id, b2b, onCalculate, onAdd, onB
           <button className="primary-button" disabled={isUnavailable || !validPrice} onClick={() => onAdd(product, quantity)}><Plus size={17} /> Add to cart</button>
           {/^db-\d+$/.test(String(product.id)) && <button className="primary-button product-buy-now" disabled={isUnavailable || !validPrice} onClick={() => onBuyNow?.(product, quantity)}>Buy now <ArrowRight size={15} /></button>}
           <button className="calculate-button" onClick={() => onCalculate(product)}><Calculator size={16} /> Calculate quantity</button>
-          <button className="heart-button" aria-label="Save product"><Heart size={18} /></button>
+          <button className="heart-button" aria-label="Save product" onClick={() => onWishlistToggle?.(product)}><Heart size={18} fill={wishlistIds.includes(product.id) ? 'currentColor' : 'none'} /></button>
         </div>
       </div>
     </div>
@@ -67,6 +73,12 @@ export default function ProductPage({ products, id, b2b, onCalculate, onAdd, onB
       <table className="product-spec-table"><thead><tr><th>Specification</th><th>Value</th></tr></thead><tbody>
         {product.specifications.map((specification) => <tr key={specification.key}><th scope="row">{specification.label || specification.key}</th><td>{specification.value}{specification.unit ? ` ${specification.unit}` : ''}</td></tr>)}
       </tbody></table>
+    </section>}
+    {relatedProducts.length > 0 && <section className="related-products-section">
+      <div className="related-products-heading"><div><span className="section-kicker">More like this</span><h2>Related Products</h2></div><a href="/category" className="text-button">View All <ArrowRight size={15} /></a></div>
+      <div className="related-products-grid">
+        {relatedProducts.map((related) => <ProductCard key={related.id} product={related} b2b={b2b} onCalculate={onCalculate} onAdd={onAdd} onWishlistToggle={onWishlistToggle} wishlistIds={wishlistIds} variant="category" />)}
+      </div>
     </section>}
   </main>;
 }

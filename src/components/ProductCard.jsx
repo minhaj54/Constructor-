@@ -1,4 +1,4 @@
-import { BadgeCheck, Calculator, Heart, Minus, PackageSearch, Plus, Star, Truck } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Calculator, Heart, Minus, PackageSearch, Plus, Star, Truck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 function getAvailableQuantity(product) {
@@ -147,11 +147,12 @@ export default function ProductCard({ product, b2b, onCalculate, onAdd, onBuyNow
           <button type="button" aria-label={`Increase ${product.title} quantity`} disabled={isOutOfStock || hasAvailableQuantity && quantity >= availableQuantity} onClick={() => setQuantity((current) => hasAvailableQuantity ? Math.min(current + 1, availableQuantity) : current + 1)}><Plus size={13} /></button>
         </div>
       </div>}
-      <div className="card-actions">
-        {isCategoryCard && onCalculate && <button className="calculate-button" onClick={() => onCalculate(product)}><Calculator size={15} /> Calculate</button>}
-        <button className="add-button" disabled={isOutOfStock || !onAdd || isCategoryCard && !hasValidDisplayPrice} onClick={() => onAdd?.(product, isCategoryCard ? quantity : 1)}><Plus size={17} /> {isPremiumCard || isCategoryCard ? 'Add to Cart' : 'Add'}</button>
-        {isCategoryCard && <button className="category-buy-now" disabled={isOutOfStock || !onBuyNow || !hasValidDisplayPrice} onClick={() => onBuyNow?.(product, quantity)}>Buy now</button>}
-      </div>
+<div className="card-actions">
+  {isCategoryCard && onCalculate && <button className="calculate-button" onClick={() => onCalculate(product)}><Calculator size={15} /> Calculate</button>}
+  <button className="add-button" disabled={isOutOfStock || !onAdd || isCategoryCard && !hasValidDisplayPrice} onClick={() => onAdd?.(product, isCategoryCard ? quantity : 1)}><Plus size={17} /> {isPremiumCard || isCategoryCard ? 'Add to Cart' : 'Add'}</button>
+  {isCategoryCard && <button className="category-buy-now" disabled={isOutOfStock || !onBuyNow || !hasValidDisplayPrice} onClick={() => onBuyNow?.(product, quantity)}>Buy now</button>}
+  {!isCategoryCard && onBuyNow && <button className="product-buy-now" disabled={isOutOfStock || !hasValidDisplayPrice} onClick={() => onBuyNow?.(product, 1)}>Buy now <ArrowRight size={15} /></button>}
+</div>
     </div>
   </article>;
 }
