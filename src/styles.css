@@ -1553,3 +1553,15 @@ body { background: #f3f4f1; color: #17201c; }
 .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(0,0,0,.2), 0 4px 12px rgba(0,0,0,.15); }
 .whatsapp-fab img { width: 36px; height: 36px; }
 @media (max-width: 620px) { .whatsapp-fab { bottom: 16px; right: 16px; width: 52px; height: 52px; } .whatsapp-fab img { width: 30px; height: 30px; } }
+
+.market-testimonials { padding: 48px 0 32px; }
+.market-testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.market-testimonial-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; transition: transform .25s, box-shadow .25s; }
+.market-testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(23,32,28,.08); }
+.market-testimonial-stars { color: #f5c400; font-size: 18px; letter-spacing: 2px; }
+.market-testimonial-card p { margin: 0; color: #374151; font-size: 15px; line-height: 1.6; font-style: italic; flex: 1; }
+.market-testimonial-author { display: flex; align-items: center; gap: 12px; }
+.market-testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: #064d35; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.market-testimonial-author strong { display: block; font-size: 14px; color: #17201c; }
+.market-testimonial-author small { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+@media (max-width: 760px) { .market-testimonial-grid { grid-template-columns: 1fr; gap: 16px; } }

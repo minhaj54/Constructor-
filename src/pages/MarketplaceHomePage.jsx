@@ -103,6 +103,27 @@ export default function MarketplaceHomePage({ products, b2b, onCalculate, onAdd,
       <div className="market-brand-grid">{brands.map(({ slug, name, logo }) => <a href={`/brand/${slug}`} className="market-brand" key={name}><span className="market-brand-logo"><img src={logo} alt={`${name} logo`} loading="lazy" /></span><strong>{name}</strong><small>Shop brand <ArrowRight size={12} /></small></a>)}</div>
     </section>
 
+    <section className="market-testimonials">
+      <div className="market-section-heading"><div><span className="section-kicker">What contractors say</span><h2>Trusted by Builders</h2></div></div>
+      <div className="market-testimonial-grid">
+        <div className="market-testimonial-card">
+          <div className="market-testimonial-stars">★★★★★</div>
+          <p>"Fast delivery and genuine products. My site work never stops now."</p>
+          <div className="market-testimonial-author"><span className="market-testimonial-avatar">RK</span><div><strong>Rajesh Kumar</strong><small>Contractor, Delhi NCR</small></div></div>
+        </div>
+        <div className="market-testimonial-card">
+          <div className="market-testimonial-stars">★★★★★</div>
+          <p>"Best prices on cement and steel. GST billing makes accounting easy."</p>
+          <div className="market-testimonial-author"><span className="market-testimonial-avatar">AM</span><div><strong>Amit Mishra</strong><small>Builder, Noida</small></div></div>
+        </div>
+        <div className="market-testimonial-card">
+          <div className="market-testimonial-stars">★★★★☆</div>
+          <p>"Quality materials delivered in 60 minutes. Highly recommended."</p>
+          <div className="market-testimonial-author"><span className="market-testimonial-avatar">VP</span><div><strong>Vikram Patel</strong><small>Site Engineer, Gurgaon</small></div></div>
+        </div>
+      </div>
+    </section>
+
     <section className="contractor-marketplace">
       <div className="contractor-marketplace-copy"><span className="section-kicker">For contractors & builders</span><h2>Better buying for every project</h2><div className="contractor-marketplace-features">{contractorFeatures.map((feature) => <span key={feature}><CheckCircle2 size={15} />{feature}</span>)}</div></div>
       <a className="contractor-marketplace-cta" href="/contractor-pricing">Explore Contractor Pricing <ArrowRight size={16} /></a>
